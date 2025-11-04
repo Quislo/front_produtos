@@ -1,9 +1,12 @@
 import { Produto } from '@/interfaces/product.interface';
 import Link from 'next/link';
+import AddToCartButton from '@/components/AddCartButton';
 
 interface ProdutoCardProps {
   produto: Produto;
 }
+// src/components/ProdutoCard.tsx
+// ... código existente ...
 
 export default function ProdutoCard({ produto }: ProdutoCardProps) {
   return (
@@ -15,6 +18,9 @@ export default function ProdutoCard({ produto }: ProdutoCardProps) {
           currency: 'BRL',
         }).format(produto.valor)}
       </p>
+      <div className="mt-4">
+        <AddToCartButton produto={produto} />
+      </div>
     </Link>
   );
 }
